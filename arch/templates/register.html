@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %} Register {% endblock %}
+
+{% block content %}
+
+<div class="container py-5 d-flex justify-content-center">
+
+  <div class="auth-card">
+
+    <h2 class="auth-title">Register</h2>
+    <div class="auth-line"></div>
+
+    <form method="POST">
+
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        {{ form.username(class="form-control placeholder=form.username.label.text") }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        {{ form.password(class="form-control placeholder=form.password.label.text") }}
+      </div>
+        <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            {{ form.confirm_password(class="form-control", placeholder=form.confirm_password.label.text) }}
+        </div>
+
+
+      {{ form.register(class="btn_cool w-100") }}
+
+      <p class="mt-3 text-center">
+        Don’t have an account?
+        <a href="/register">Register</a>
+      </p>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}
